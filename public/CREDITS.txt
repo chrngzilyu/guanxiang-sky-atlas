@@ -1,0 +1,336 @@
+观象 · 一片天空，两个入口
+数据、影像与代码署名
+
+银河背景 · NASA's Scientific Visualization Studio / Ernie Wright，Deep Star Maps 2020
+https://svs.gsfc.nasa.gov/4851/
+milkyway_2020_64k_gal.exr（65536×32768），采用银道坐标版本。底图由星表数据合成，不是望远镜摄影。项目提取暗星峰值，制作 8192×4096 全天漫射底图、16380×2048 银道带、16384×4096 银心局部细节，并降低漫射层的高频对比。星体位置和亮星仍由独立星表交互绘制。64K 原始 EXR 约 3.2 GB，仅用于开发期离线处理，不打入运行包。
+https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+旧版全景 · ESO / Serge Brunier，ESO GigaGalaxy Zoom 全景图，6000×3000，CC BY 4.0。
+公开版照片为 6000×3000。已作近景质感对照，目前未作为运行时银河底图。NASA 星图文件加载失败时，背景回退到项目自制星尘。
+https://commons.wikimedia.org/wiki/File:ESO_-_Milky_Way.jpg
+https://creativecommons.org/licenses/by/4.0/
+
+高原星空、天象志与实验
+全景地景 Klippad Dawn 1，Greg Zaal / Poly Haven，CC0。取 16K HDR 山脊与地表，分片、调色、提取遮挡轮廓。https://polyhaven.com/a/klippad_dawn_1
+https://polyhaven.com/license
+星座插画  public/plates 下的 85 张原图来自 Stellarium 团队 modern 天区。原图及衍生插画按 Free Art License 共享，原作可由下方目录按同名文件获取。观象按本地锚星重新投影、着色，叠加粒子和星链。原图随离线包保留。南船图按船底、船尾、船帆分区，蛇夫图分出巨蛇并用矢量线补全交叠处。
+https://artlibre.org/licence/lal/en/
+https://github.com/Stellarium/stellarium/tree/9acc26e711d7740890181d564314e10c2b2e6ff5/skycultures/modern/illustrations
+星位图钉取自该目录上一级的 index.json，registration.json 按 CC BY-SA 4.0 共享，许可标注见 description.md。
+https://creativecommons.org/licenses/by-sa/4.0/
+中国星官 80 组图案由观象以矢量路径绘制，四象合并展示二十八宿，装饰形象为现代创作。高原草叶和利簋示教模型由程序建模。实验用小尺寸地球、云图、水星、火星、土星和月面材质由下列同源模型贴图缩放，保留各自署名与许可。
+蟹状星云 · 两期观测 1999 AGPT8W.jpg，2024 7EJ7V1.jpg
+Image: NASA, ESA, STScI, William Blair (JHU). Image Processing: Joseph DePasquale (STScI).
+https://science.nasa.gov/missions/hubble/nasas-hubble-revisits-crab-nebula-to-track-25-years-of-expansion/
+蟹状星云 · 多波段  ESA/Hubble，potw1720a–f，CC BY 4.0。保持原图，浏览器显示时可缩放。
+合成 a  NASA, ESA, G. Dubner (IAFE, CONICET-University of Buenos Aires) et al., A. Loll et al., T. Temim et al., F. Seward et al., VLA/NRAO/AUI/NSF, Chandra/CXC, Spitzer/JPL-Caltech, XMM-Newton/ESA, Hubble/STScI
+射电 b  NRAO/AUI/NSF   红外 c  JPL/Caltech   可见光 d  NASA, ESA/Hubble   紫外 e  ESA   X 射线 f  CXC
+https://esahubble.org/images/potw1720a/  https://esahubble.org/copyright/  https://creativecommons.org/licenses/by/4.0/
+历史文献另参《宋史》卷五十六、《新唐书》卷三十二、《国语·周语下》《尚书·牧誓》《诗经·豳风·七月》《左传·昭公元年》《史记·宋微子世家》。
+https://www.chinese-classics.org/read/history/song-shi/song-shi-056
+https://zh.wikisource.org/wiki/新唐書/卷032
+月相与食  https://science.nasa.gov/moon/moon-phases/  https://science.nasa.gov/moon/eclipses/
+岁差  https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/
+实验的星历与地点参数见 GY05。仪器图保留放大天体与简化的轨道，观测读数与假设条件分列。
+
+全天观星与百科 · 2026-12-22
+星表检索使用 CDS VizieR 及 Harvard 镜像。历史星表交叉识别采用 Verbunt 与 van Gent 的对勘。双星记录来自 USNO WDS，变量类型来自 GCVS，角直径来源按各条目的论文编码列出。现代位置、星名与星等沿用下方基础星表。
+OpenNGC 数据选取各星座最多三个目标，保留编号、类型和舍入坐标。改编数据按 CC BY-SA 4.0 共享。
+https://creativecommons.org/licenses/by-sa/4.0/
+ESA依巴谷测光分位与多星解 I/239  https://cdsarc.cds.unistra.fr/viz-bin/cat/I/239
+亮星星表分光双星及注释 V/50  https://cdsarc.cds.unistra.fr/viz-bin/cat/V/50
+华盛顿双星星表 B/wds  https://cdsarc.cds.unistra.fr/viz-bin/cat/B/wds
+变星总表GCVS B/gcvs  https://cdsarc.cds.unistra.fr/viz-bin/cat/B/gcvs
+JMMC角直径 II/345  https://cdsarc.cds.unistra.fr/viz-bin/cat/II/345
+Wilson视向速度 III/21  https://cdsarc.cds.unistra.fr/viz-bin/cat/III/21
+Głębocki与Gnaciński自转投影 III/244  https://cdsarc.cds.unistra.fr/viz-bin/cat/III/244
+亨利·德雷珀光谱分类 III/135A  https://cdsarc.cds.unistra.fr/viz-bin/cat/III/135A
+托勒密与兀鲁伯星表对勘 J/A+A/544/A31  https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/544/A31
+第谷手稿及开普勒刊本对勘 J/A+A/516/A28  https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/516/A28
+德豪特曼及哈雷南天星表对勘 J/A+A/530/A93  https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/530/A93
+赫维留星表对勘 J/A+A/516/A29  https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/516/A29
+Mattia Verga · OpenNGC，CC BY-SA 4.0  https://github.com/mattiaverga/OpenNGC
+Negueruela 等，A&A 690 A176，附录 D.2、图 D.4  https://www.aanda.org/articles/aa/pdf/2024/10/aa49298-24.pdf
+NASA Science · 太阳、地月及各行星 Facts  https://science.nasa.gov/solar-system/
+《宋史·天文志》卷49  https://zh.wikisource.org/zh-hans/宋史_%28维基文库点校本%29/卷049
+《宋史·天文志》卷50  https://zh.wikisource.org/zh-hans/宋史_%28维基文库点校本%29/卷050
+《宋史·天文志》卷51  https://zh.wikisource.org/zh-hans/宋史_%28维基文库点校本%29/卷051
+《后汉书·天文志中》明帝永平三年六月  https://zh.wikisource.org/zh-hans/後漢書/卷101
+
+恒星与星座读本 · 中文撰写与星表推算
+中国星官分区、传统星名和别名按下列资料核对，HIP 对应关系以本地 Stellarium 索引为准。星区故事与个别恒星小传分开编写。
+香港太空馆《中西星名对照表》《中国星官、星名及天区》《中国星空神话》及西方星座表
+https://hk.space.museum/sc/web/spm/resources/teachers-corner/constellations-and-myths/glossary-of-chinese-star-regions-asterisms-and-star-names.html
+https://hk.space.museum/sc/web/spm/resources/teachers-corner/constellations-and-myths/glossary-of-bright-stars.html
+https://hk.space.museum/sc/web/spm/resources/teachers-corner/constellations-and-myths/glossary-of-western-constellations.html
+https://hk.space.museum/sc/web/spm/resources/teachers-corner/constellations-and-myths/chinese-starlore.html
+古典文本线索：《史记·天官书》《诗经·豳风·七月》《诗经·唐风·绸缪》《古诗十九首·迢迢牵牛星》、杜甫《赠卫八处士》、苏轼《江城子·密州出猎》。
+NASA Science · 恒星、恒星系统与梅西耶天体
+https://science.nasa.gov/universe/stars/types/
+https://science.nasa.gov/universe/stars/multiple-star-systems/
+https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/
+https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/
+https://science.nasa.gov/missions/webb/nasas-hubble-webb-probe-surprisingly-smooth-disk-around-vega/
+https://science.nasa.gov/solar-system/planets/
+https://science.nasa.gov/moon/facts/
+观测说明：角距取星表方向夹角，前后距离取日心距离之差，光行时间以 1 pc ≈ 3.26156 光年估算。可见光亮度比较取太阳绝对星等 4.83，未另作消光修正。
+历史天空、地景、行星特写照明、朝向、大小与表面绘制用于讲解。有关观测时间的计算以数据栏为准。
+牧野金文排谱参考刘次沅《夏商周断代工程及其天文学问题》第 4、5 节。哈雷近日点参考 NASA NTRS 19830027693 表 1-1。
+
+恒星数据
+David Nash / Astronexus, HYG Database v4.1
+https://github.com/astronexus/HYG-Database/tree/main/hyg
+https://raw.githubusercontent.com/astronexus/HYG-Database/main/hyg/CURRENT/hygdata_v41.csv
+SHA256 D9F69FD86BBF90A4E4D52B4C5C53EACFA6DFC0BFDEF85BFD94F095E0BEBE4EBD
+按视星等 6.5 筛选，保留星线引用的暗星，赤经转角度，整理字段与无效距离。
+改编星表 data/stars.json（源码在 public 下） 中的 stars 采用 CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+
+星座与星官
+Stellarium's team, Karrie Berglund (Digitalis Education Solutions, Inc.), Sun Shuwei.
+https://github.com/Stellarium/stellarium-skycultures/tree/2d80ce70984c14bba7da2d31a0f9b27e292861c9/
+western 与 chinese 下的 index.json，取名称、HIP 及线段，转换为星体 ID 列表，缺失处断开。
+原项目 description.md 对两套数据标注 CC BY-SA。星区边界取 western index.json 内的 B1875 网格（P. Barbier，http://pbarbier.com/constellations/edges_18.txt），以近似日期矩阵投影。改编的 edges / paths / groups 以 CC BY-SA 4.0 共享。
+https://creativecommons.org/licenses/by-sa/4.0/
+此处列出的双星图数据仅取星名、星位与路径。现代星座插画另见上方 Stellarium modern 署名。传统星官采用现代整理版本，不能视作北宋星图原貌。
+
+观测影像
+Most detailed image of the Crab Nebula, ESA/Hubble heic0515a, 2005-12-01.
+NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble)
+https://esahubble.org/images/heic0515a/
+https://esahubble.org/copyright/
+https://creativecommons.org/licenses/by/4.0/
+哈勃 WFPC2 可见光合成，视场约 6.41 × 6.41 角分。Screensize JPEG，未改动。
+
+太阳系特写
+月面 NASA's Scientific Visualization Studio / NASA/GSFC/Arizona State University，Ernie Wright，CGI Moon Kit。
+https://svs.gsfc.nasa.gov/4720/
+CGI Moon Kit 的 lroc_color_poles_8k.tif，8192 × 4096 经纬颜色图，按 NASA 教育展示指南使用。
+原始 LOLA LDEM16 高程图转换为 4096 × 2048 局部 relief。表面凹凸只影响光照，不改变球面尺寸。
+转换脚本 tools/lunar.ps1。素材入口 https://svs.gsfc.nasa.gov/4720/
+Solar System Scope 贴图，CC BY 4.0。https://www.solarsystemscope.com/textures/
+https://creativecommons.org/licenses/by/4.0/
+8k_mercury.jpg、8k_mars.jpg 用于 Blender UV 映射，8k_earth_daymap.jpg、8k_earth_clouds.jpg 与 8k_earth_nightmap.jpg 分层采样，金星使用 4k_venus_atmosphere.jpg。保留旧版 2k_venus_atmosphere.jpg。网页调整光照、色彩和对比度。地球云层为固定合成，非实时气象。
+水星高程 USGS / NASA MESSENGER Global DEM v2，按每单位 0.5 m 还原，降采样后用于网格位移。
+https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mercury_Messenger_USGS_DEM_Global_665m_v2.tif
+火星高程 NASA / MGS MOLA MEGDR，4 像素/度，按米采样到网格。
+https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg004/megt90n000cb.img
+土星改编自 NASA Science 的 Saturn 3D Model。保留原模型云层图和环带透明度，重新细分扁球并制作双面环，网页计算遮挡、光照与投影。
+https://science.nasa.gov/resource/saturn-3d-model/
+天王星和海王星取自 NASA Science 对应 3D 模型中的云层贴图，使用本项目自制球面和光照。
+https://science.nasa.gov/resource/uranus-3d-model/
+https://science.nasa.gov/resource/neptune-3d-model/
+NASA 素材用于教育展示，无 NASA 背书。https://www.nasa.gov/nasa-brand-center/images-and-media/
+木星 NASA, ESA, A. Simon (Goddard Space Flight Center), and M.H. Wong (University of California, Berkeley).
+WFC3 / 2019-06-27 / heic1914b，使用 7200×3196 JPEG，旧图保留。按图像宽高比估计经纬范围并柔化极区，调整光照与局部对比度。
+https://cdn.esahubble.org/archives/images/large/heic1914b.jpg
+https://esahubble.org/images/heic1914b/
+https://esahubble.org/copyright/
+https://creativecommons.org/licenses/by/4.0/
+水星、火星、土星网格由 Blender 5.3.1 导出。近景采用示意光照、轴向与尺度。恒星三维表面依据色指数着色并合成颗粒，非实拍。
+除另列来源外，其余纹理、器形轮廓、星区意象和 Web Audio 和声为本项目自制。
+直径约值参照 JPL https://ssd.jpl.nasa.gov/planets/phys_par.html 和 https://ssd.jpl.nasa.gov/astro_par.html
+
+专题文字
+Bradley E. Schaefer, Dawn of the Crab, NASA Astronomy Picture of the Day, 2025-08-08.
+https://apod.nasa.gov/apod/ap250808.html
+本作中文概述，未采用原照片。天关是参照星，客星以 M1 影像中心的近似方向作示意。
+星尘背景、天空明暗、天体图标、白虎等星官虚影为观象自制艺术示意。
+
+资料索引
+TL06 NASA SVS · CGI Moon Kit https://svs.gsfc.nasa.gov/4720/
+TL09 ESA/Hubble · Jupiter map https://esahubble.org/images/heic1914b/
+TL11 NASA 媒体使用说明 https://www.nasa.gov/nasa-brand-center/images-and-media/
+GY01 HYG 4.1 字段、缺失视差与授权 https://github.com/astronexus/HYG-Database/blob/main/hyg/README.md
+GY02 Stellarium 星图结构，HIP 路径及边界 https://github.com/Stellarium/stellarium-skycultures
+GY03 Stellarium 传统中国星图的来源及许可 https://github.com/Stellarium/stellarium-skycultures/blob/master/chinese/description.md
+GY04 Stellarium 西方星座与边界概念 https://github.com/Stellarium/stellarium-skycultures/blob/master/western/description.md
+GY05 Astronomy Engine JS 接口与单位 https://github.com/cosinekitty/astronomy/blob/master/source/js/README.md
+GY06 JPL DE440 和 DE441 的时间跨度及区别 https://ssd.jpl.nasa.gov/doc/de440_de441.html
+GY07 JPL Horizons 坐标和时间说明 https://ssd.jpl.nasa.gov/horizons/manual.html
+GY08 NASA 古代地球自转时间差的不确定性 https://eclipse.gsfc.nasa.gov/SEcat5/uncertainty.html
+GY09 香港太空馆 · 中国星区、星官及星名英译表 https://hk.space.museum/sc/web/spm/resources/teachers-corner/constellations-and-myths/glossary-of-chinese-star-regions-asterisms-and-star-names.html
+HS01 中国国家博物馆 · “利”青铜簋，铭文与甲子朝 https://www.chnmuseum.cn/zp/zpml/kgfjp/202108/t20210802_250931.shtml
+HS02 中国网 · 断代工程报告发布，三种方案的二手概述 https://cul.china.com.cn/2022-08/24/content_42081692.htm
+HS03 上海天文台 · 武王伐纣断代的研究背景 https://www.shao.cas.cn/2020Ver/xwdt/tpxw/201108/t20110801_5595926.html
+HS04 中科院上海分院 · 天关、客星及天关卫星 https://www.shb.cas.cn/xzfc/202510/t20251009_7984323.html
+HS05 NASA APOD · Dawn of the Crab，首见晨空与白昼记录 https://apod.nasa.gov/apod/ap250808.html
+HS06 NASA Hubble · M1 与影像署名 https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/
+HS07 NASA NTRS · Halley 近日点表 1-1，见 PDF 第 15 页 https://ntrs.nasa.gov/api/citations/19830027693/downloads/19830027693.pdf#page=15
+HS08 NASA NTRS · Yeomans 与 Kiang 的长期轨道研究条目 https://ntrs.nasa.gov/citations/19820030609
+HS09 南京大学天文与空间科学学院 · 明月几时有，天文话中秋（下），旧链接可能重定向 https://astronomy.nju.edu.cn/kpgz/lty/20210918/i206157.html
+HS10 香港太空馆 · 中国星空神话，参商传统及用典 https://hk.space.museum/sc/web/spm/resources/teachers-corner/constellations-and-myths/chinese-starlore.html
+HS11 中科院新疆天文台 · 古代五星与荧惑守心 https://xao.cas.cn/xwdt/kxpj/202404/t20240426_7135733.html
+HS12 香港太空馆 · 流转北极星 https://hk.space.museum/tc/web/spm/resources/curators-blog/2024/01/test2024.html
+HS13 天文学报 2024 · 日食所致“天再旦”现象再研究 https://pmo.cas.cn/xscbw/twxb/xbll/2024_65/2024_65_5/202410/P020241009783213566575.pdf
+HS14 香港太空馆 · 七夕，牛郎织女重聚的日子 https://hk.space.museum/sc/web/spm/resources/curators-blog/2020/08/chinese-valentine-s-day-when-altair-and-vega-meet.html
+HS15 山东师范大学 · 七月流火与心宿二 https://www.art.sdnu.edu.cn/info/1047/14752.htm
+HS16 刘次沅 · 夏商周断代工程及其天文学问题，文献讨论 https://www.shao.ac.cn/twxjz/wzll/200102/200102dhtybg/202307/P020230728340180067451.pdf
+HS17 ESA/Hubble · heic0515a 影像、视场、中心坐标与署名 https://esahubble.org/images/heic0515a/
+HS18 ESA/Hubble 素材使用条款 https://esahubble.org/copyright/
+GY10 JPL 行星平均半径 https://ssd.jpl.nasa.gov/planets/phys_par.html
+GY11 JPL 天文常数 https://ssd.jpl.nasa.gov/astro_par.html
+HS20 NASA Science · 1P/Halley 与贝叶挂毯 https://science.nasa.gov/solar-system/comets/1p-halley/
+HS21 ESA · Giotto 飞掠记录 https://www.esa.int/Science_Exploration/Space_Science/Giotto_overview
+
+中文维基百科 · 离线节选
+public/data/wiki.json（离线包 dist/data/wiki.json）中各条的作者为中文维基百科对应条目的贡献者。
+title 为条目原名，revision 为版本号。原文与编者历史可从以下链接查阅，将 {revision} 换为条目中的数字。
+https://zh.wikipedia.org/w/index.php?oldid={revision}&variant=zh-cn
+阅读窗口内每段节选后的署名链接直接打开对应版本，页面的“查看历史”可查看贡献者。
+摘取导言及部分章节，转换为简体，去掉图表、脚注标记、公式及部分括号，整理断句、标点与小节次序。
+原文及上述改编文字按知识共享署名—相同方式共享 4.0 国际许可协议发布。
+https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans
+仅有标题和版本号的记录用于查阅。此项许可不涵盖独立程序代码、观象手记、星表及其他素材。
+
+运行时代码及许可
+
+vue 3.5.48
+The MIT License (MIT)
+
+Copyright (c) 2018-present, Yuxi (Evan) You
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+pinia 3.0.4
+The MIT License (MIT)
+
+Copyright (c) 2019-present Eduardo San Martin Morote
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+three 0.180.0
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+@vue/devtools-api 7.7.10
+MIT License
+
+Copyright (c) 2023 webfansplz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+astronomy-engine 2.1.19
+@preserve
+
+    Astronomy library for JavaScript (browser and Node.js).
+    https://github.com/cosinekitty/astronomy
+
+    MIT License
+
+    Copyright (c) 2019-2023 Don Cross <cosinekitty@gmail.com>
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+哈雷彗星与牧野之战 · 补充资料
+IMG28G　Myrabella，贝叶挂毯第 32、33 幕，2013 摄，CC0 1.0，保留原图，浏览器局部放大。
+https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_32-33_comet_Halley_Harold.jpg
+https://creativecommons.org/publicdomain/zero/1.0/
+《新唐书》卷三十二，开成二年二月及三月条  https://zh.wikisource.org/wiki/新唐書/卷032
+乔托号近遇时序参见 HS21。利簋铭文及赏赐参考国家博物馆《中国国家博物馆典藏——甲骨文、金文集粹》
+https://www.chnmuseum.cn/zl/zlhg/201812/t20181220_32409.shtml
+https://www.chnmuseum.cn/portals/0/web/zt/202008zzzg/
+
+IMG28H  利簋实物照片，中国国家博物馆藏，Siyuwj 摄于 2016 年 9 月 9 日，CC BY-SA 4.0，原图未改。
+https://commons.wikimedia.org/wiki/File:Li_Gui,_2016-09-09_01.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+IMG28I  利簋铭文，陇右甘南，Wikimedia Commons 标为公有领域，原图展示，浏览器叠加定位框。
+https://commons.wikimedia.org/wiki/File:Li_gui_inscription.jpg
+望远镜座的非显示锚点 HIP 91589 坐标取自 HYG v4.1 第 91306 号记录，出处与许可同 DATA02。
+
+太阳活动区 · NASA's Scientific Visualization Studio，STEREO / SECCHI EUVI 与 SDO / AIA
+https://svs.gsfc.nasa.gov/3851/
+solarSphere304A-0200.jpg。304 Å 极紫外观测合成，按活动强度重新着色并叠加动态颗粒与边缘光。其他恒星采用程序材质。
+https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+Solar System Scope · CC BY 4.0。夜景按光照与云量合成，金星云层调整了明暗与色彩。
+https://www.solarsystemscope.com/textures/download/4k_venus_atmosphere.jpg
+https://www.solarsystemscope.com/textures/download/8k_earth_nightmap.jpg
+https://creativecommons.org/licenses/by/4.0/
+
+观象开场 · 二十八宿刻盘与浑仪为项目原创艺术示意。铭文基于 Windows 本机楷体转曲，未分发字体文件。星官形象沿用项目的军市、参旗、天苑纹样，星位及背景来源见上。
+

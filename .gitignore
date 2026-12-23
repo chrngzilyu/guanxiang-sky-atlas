@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.vite/
+coverage/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+local-data/
+local-recordings/
+*.log
+
+# Private development notes and local working material
+AGENTS.md
+docs/
+planning/
+reference/
+tools/**/__pycache__/
+
+tools/README.md
+tools/blender/opening/README.md
+
