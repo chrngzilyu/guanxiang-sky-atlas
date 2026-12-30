@@ -5,7 +5,7 @@ import numpy as np
 from scipy.ndimage import uniform_filter
 from PIL import Image
 
-cache = Path("local-data/t34")
+cache = Path("local-data/galaxy")
 media = Path("public/media")
 width, height = 65536, 32768
 shape = (height//4, width//4, 3)

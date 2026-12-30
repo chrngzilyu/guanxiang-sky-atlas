@@ -24,4 +24,4 @@ for utc in ['2026-12-21T15:00:00Z','2026-12-21T17:00:00Z']:
         star.compute(o)
         results.append(dict(utc=utc,id=key,az=round(math.degrees(star.az),6),alt=round(math.degrees(star.alt),6)))
 print(results)
-(root/'planning/reference.json').write_text(json.dumps(dict(ephem=ephem.__version__,results=results),indent=2),encoding='utf8')
+(root/'src/astro/fixtures/reference.json').write_text(json.dumps(dict(ephem=ephem.__version__,results=results),indent=2),encoding='utf8')
