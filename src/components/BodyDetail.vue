@@ -330,4 +330,43 @@ article {
     gap: 0;
   }
 }
+@media (max-width: 760px) {
+  .orbit {
+    background: linear-gradient(0deg, #050b15f2 0%, #07101fcc 44%, transparent 72%);
+  }
+  .strip {
+    left: 14px;
+    right: 14px;
+    top: 2vh;
+    transform: none;
+    overflow-x: auto;
+    gap: 12px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .strip button {
+    flex: none;
+  }
+  article {
+    left: 14px;
+    right: 14px;
+    top: auto;
+    bottom: 66px;
+    width: auto;
+    max-height: 38vh;
+    transform: none;
+    padding-right: 0;
+  }
+  h1 {
+    margin: 8px 0 10px;
+    font-size: 36px;
+  }
+  .spin {
+    left: 50%;
+    bottom: 2vh;
+    transform: translateX(-50%);
+    gap: 8px;
+    font-size: 12px;
+  }
+}
 </style>

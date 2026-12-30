@@ -100,12 +100,22 @@ function wheel(e: WheelEvent) {
           </div>
           <Theatre v-if="exhibit === 0" :state="{ id: 'muye', p: (clue + 1) / 3 }" />
           <figure v-else-if="exhibit === 1">
-            <img src="/media/lab/gui.jpg" alt="中国国家博物馆藏利簋" />
+            <img
+              src="/media/lab/gui.jpg"
+              alt="中国国家博物馆藏利簋"
+              loading="lazy"
+              decoding="async"
+            />
             <figcaption>中国国家博物馆藏　·　Siyuwj 摄　·　CC BY-SA 4.0</figcaption>
           </figure>
           <div v-else class="rubbing">
             <div class="paper">
-              <img src="/media/lab/rubbing.jpg" alt="利簋铭文，右起竖读" />
+              <img
+                src="/media/lab/rubbing.jpg"
+                alt="利簋铭文，右起竖读"
+                loading="lazy"
+                decoding="async"
+              />
               <i :class="{ later: inscription === 1 }"></i>
             </div>
             <aside>
@@ -173,8 +183,7 @@ function wheel(e: WheelEvent) {
             </tbody>
           </table>
           <p>
-            <strong>{{ choice.source }}</strong
-            >　{{ choice.note }}
+            <strong>{{ choice.source }}</strong>　{{ choice.note }}
           </p>
           <small>点选年份，比较各研究采用的线索。</small>
           <br /><button class="primary" @click="dawn = true">
@@ -359,8 +368,7 @@ function wheel(e: WheelEvent) {
           太阳风吹动带电的气体。拖动滑块，看看彗星离开太阳时，尾巴会跑到哪一边。
         </p>
         <div v-if="!archive" class="epoch" :key="index">
-          <b>{{ ['唐 · 长安', '英格兰 · 挂毯', '乔托号 · 飞掠'][index] }}</b
-          >　{{
+          <b>{{ ['唐 · 长安', '英格兰 · 挂毯', '乔托号 · 飞掠'][index] }}</b>　{{
             [
               '史官连夜记录，彗尾一度出现分岔。点击上方「进入这一年的现场」逐条读。',
               '顺着绣线上举起的手指，寻找 1066 年的天外来客。',
@@ -608,7 +616,7 @@ input {
 .plain {
   overflow: hidden;
 }
-.plain:before {
+.plain::before {
   mix-blend-mode: soft-light;
   content: '';
   position: absolute;
@@ -625,6 +633,18 @@ input {
   }
   .chron h1 {
     font-size: 34px;
+  }
+}
+@media (max-width: 760px) {
+  .chron {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 22px;
+    width: 92vw;
+    padding: 10vh 0 4vh;
+  }
+  .chron figure img {
+    height: 34vh;
   }
 }
 </style>

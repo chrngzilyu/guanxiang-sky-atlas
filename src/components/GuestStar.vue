@@ -156,9 +156,12 @@ function play() {
             v-for="([name], i) in notes"
             :key="name"
             :aria-pressed="memo === i"
-            @click="()=>{              memo = i
-              dawn = [0, 0.14, 0.44, 0.95][i]
-}"
+            @click="
+              () => {
+                memo = i
+                dawn = [0, 0.14, 0.44, 0.95][i]
+              }
+            "
           >
             {{ name }}
           </button>
@@ -260,8 +263,7 @@ function play() {
     </div>
     <template v-if="step < 2">
       <section class="dawn">
-        <button @click="play">{{ run ? '暂停' : '播放晨光' }}</button
-        ><input
+        <button @click="play">{{ run ? '暂停' : '播放晨光' }}</button><input
           type="range"
           min="0"
           max="1"
@@ -276,8 +278,7 @@ function play() {
     </template>
     <section class="burst" v-if="step === 2">
       <Theatre :state="{ id: 'nova', p: burst }" />
-      <button @click="play">{{ run ? '暂停' : '播放爆发' }}</button
-      ><input
+      <button @click="play">{{ run ? '暂停' : '播放爆发' }}</button><input
         type="range"
         aria-label="爆发进程"
         v-model.number="burst"
@@ -290,9 +291,12 @@ function play() {
         <button
           v-for="(n, i) in ['分层', '坍缩', '爆发', '遗迹']"
           :key="n"
-          @click="()=>{            run = false
-            burst = [0.06, 0.27, 0.34, 0.92][i]
-}"
+          @click="
+            () => {
+              run = false
+              burst = [0.06, 0.27, 0.34, 0.92][i]
+            }
+          "
         >
           {{ n }}
         </button>
@@ -304,10 +308,13 @@ function play() {
           v-for="(row, i) in bands"
           :key="row[0]"
           :aria-pressed="band === i"
-          @click="()=>{            band = i
-            zoom = 1
-            failed = false
-}"
+          @click="
+            () => {
+              band = i
+              zoom = 1
+              failed = false
+            }
+          "
         >
           {{ row[0] }}
         </button>
@@ -319,6 +326,8 @@ function play() {
           :src="'/media/potw1720' + bands[band][1] + '.jpg'"
           :alt="bands[band][0]"
           :style="{ scale: zoom }"
+          loading="lazy"
+          decoding="async"
           @error="failed = true"
         />
         <template v-else>
@@ -326,6 +335,8 @@ function play() {
             src="/media/7EJ7V1.jpg"
             alt="2024 年蟹状星云"
             :style="{ scale: zoom }"
+            loading="lazy"
+            decoding="async"
             @error="failed = true"
           />
           <div :style="{ clipPath: 'inset(0 ' + (100 - cut) + '% 0 0)' }">
@@ -333,6 +344,8 @@ function play() {
               src="/media/AGPT8W.jpg"
               alt="1999 年蟹状星云"
               :style="{ scale: zoom }"
+              loading="lazy"
+              decoding="async"
               @error="failed = true"
             />
           </div>
@@ -484,7 +497,7 @@ summary {
   width: 1px;
   background: #ffe6b8;
 }
-.frames i:after {
+.frames i::after {
   position: absolute;
   top: 50%;
   content: '↔';
@@ -523,6 +536,28 @@ summary {
   }
   .dawn {
     bottom: 4vh;
+  }
+}
+@media (max-width: 760px) {
+  .leaves {
+    top: 10px;
+    right: 14px;
+    left: 14px;
+    justify-content: flex-end;
+    gap: 16px;
+  }
+  .leaves button {
+    min-height: 34px;
+    padding: 4px 0 7px;
+    font-size: 12px;
+  }
+  .folio {
+    left: 14px;
+    right: 14px;
+    top: 11vh;
+    width: auto;
+    max-height: 46vh;
+    padding-right: 0;
   }
 }
 </style>

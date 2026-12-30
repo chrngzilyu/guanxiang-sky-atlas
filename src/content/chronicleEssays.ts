@@ -37,7 +37,8 @@ export const chronicles: Record<string, Essay> = {
   halley: {
     quote: '開成二年二月丙午，有彗星于危，長七尺餘，西指南斗。',
     origin: '《新唐书》卷三十二 · 天文志',
-    challenge: '切到三维轨道，把滑块拖过近日点。观察运动方向改变以后，哪一条尾巴还指向远离太阳的方向？',
+    challenge:
+      '切到三维轨道，把滑块拖过近日点。观察运动方向改变以后，哪一条尾巴还指向远离太阳的方向？',
     pages: [
       [
         '长安，公元 837 年',

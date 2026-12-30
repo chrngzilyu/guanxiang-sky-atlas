@@ -310,10 +310,12 @@ export class BodyScene {
     const sphere = make(new T.SphereGeometry(1, 256, 160))
     if (!star && b.key === Body.Earth) {
       // A thin shell seen edge-on, drawn behind the opaque globe.
-      const haze = new T.Mesh(new T.PlaneGeometry(2.18, 2.18), new T.ShaderMaterial({
-        vertexShader: `varying vec2 v;
+      const haze = new T.Mesh(
+        new T.PlaneGeometry(2.18, 2.18),
+        new T.ShaderMaterial({
+          vertexShader: `varying vec2 v;
           void main(){v=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-        fragmentShader: `varying vec2 v;
+          fragmentShader: `varying vec2 v;
           void main(){
             float altitude=max(0.,length(v)-1.);
             float light=smoothstep(-.19,.66,dot(v,vec2(-.88,.33)));
@@ -321,10 +323,11 @@ export class BodyScene {
             ray+=vec3(.38,.63,.9)*exp(-altitude*650.);
             gl_FragColor=vec4(light*ray,1.);
           }`,
-        transparent: true,
-        depthWrite: false,
-        blending: T.AdditiveBlending,
-      }))
+          transparent: true,
+          depthWrite: false,
+          blending: T.AdditiveBlending,
+        }),
+      )
       haze.position.z = -1.05
       this.scene.add(haze)
       this.meshes.push(haze)

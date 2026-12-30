@@ -83,7 +83,8 @@ export function poster(canvas: HTMLCanvasElement, d: Draft, style: number, catal
   }
   const placed: Point[] = []
   const caption = (pt: Point, name: string, color: string) => {
-    if (pure || placed.some(([x, y]) => Math.abs(pt[0] - x) < 110 && Math.abs(pt[1] - y) < 46)) return
+    if (pure || placed.some(([x, y]) => Math.abs(pt[0] - x) < 110 && Math.abs(pt[1] - y) < 46))
+      return
     placed.push(pt)
     text(name, pt[0], pt[1] - 17, 20, color)
   }

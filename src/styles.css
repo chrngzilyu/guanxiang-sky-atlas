@@ -467,7 +467,7 @@ b {
   top: 14%;
 }
 .floating {
-  top: clamp(70px,10.8vh,118px);
+  top: clamp(70px, 10.8vh, 118px);
   left: auto;
   right: 3.5vw;
   transform: none;
@@ -782,7 +782,7 @@ b {
   visibility: hidden;
 }
 .hud.arriving {
-  transition: opacity .78s ease-out;
+  transition: opacity 0.78s ease-out;
 }
 @media (prefers-reduced-motion: no-preference) {
   .lens {
@@ -931,8 +931,8 @@ b {
   color: var(--gold);
   margin: 22px 0 7px;
 }
-.reader h3:after,
-.orbit article h3:after {
+.reader h3::after,
+.orbit article h3::after {
   content: '';
   height: 1px;
   flex: 1;
@@ -1051,7 +1051,7 @@ b {
   position: relative;
   color: #d3e1f1;
 }
-.epochs li:before {
+.epochs li::before {
   content: '';
   position: absolute;
   left: -3px;
@@ -1306,5 +1306,193 @@ header .solar-entry:hover {
   }
   .folio-head .reader-back {
     margin-bottom: 3px;
+  }
+}
+
+/* ---------- 平板竖向 / 手机：重新组织界面，而不是等比缩小桌面布局 ---------- */
+@media (max-width: 760px) {
+  :root {
+    --pad: 14px;
+  }
+  .hud {
+    --search-top: calc(3.7vh + 98px);
+    grid-template-rows: calc(var(--search-top) + 48px) minmax(0, 1fr) auto;
+  }
+  header {
+    top: 10px;
+    grid-template-columns: 1fr auto;
+    row-gap: 0;
+  }
+  .brand {
+    font-size: 22px;
+    gap: 8px;
+  }
+  .brand svg {
+    width: 30px;
+    height: 30px;
+  }
+  header nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: stretch;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 2px 0;
+    scrollbar-width: none;
+  }
+  header nav::-webkit-scrollbar {
+    display: none;
+  }
+  header nav button {
+    flex: none;
+    padding: 8px 2px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+  .chapters section {
+    left: 0;
+    transform: none;
+    width: min(238px, calc(100vw - 28px));
+    max-height: 56vh;
+    overflow: auto;
+  }
+  .actions {
+    gap: 2px;
+  }
+  .actions button,
+  .actions .solar-entry {
+    padding: 6px;
+    font-size: 12px;
+  }
+  .actions button:nth-child(2) {
+    padding-right: 6px;
+    border-right: 0;
+  }
+  .search {
+    top: var(--search-top);
+    left: var(--pad);
+    right: var(--pad);
+    width: auto;
+  }
+  .search .results {
+    max-height: 42vh;
+    overflow: auto;
+  }
+  .tools {
+    top: auto;
+    bottom: 35vh;
+    right: 8px;
+    gap: 8px;
+    transform: none;
+  }
+  .tools button {
+    width: 36px;
+    height: 36px;
+    font-size: 11px;
+  }
+  .hud .details,
+  .details {
+    grid-row: 2;
+    align-self: end;
+    margin: 0 var(--pad) 8px;
+    max-height: min(44vh, 430px);
+    width: auto;
+    border-radius: 12px 12px 4px 4px;
+  }
+  .folio-head {
+    padding-top: 12px;
+  }
+  .folio-head h2 {
+    font-size: 22px;
+    margin-top: 5px;
+  }
+  .folio-tools {
+    padding-block: 7px;
+  }
+  footer {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 0 var(--pad) 10px;
+    align-items: stretch;
+  }
+  .location {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 8px;
+  }
+  .location div {
+    font-size: 20px;
+    margin: 2px 0;
+  }
+  .location small {
+    display: none;
+  }
+  .timeline {
+    order: -1;
+    width: 100%;
+  }
+  .transport {
+    margin-bottom: 10px;
+    gap: 10px;
+  }
+  .transport .play {
+    width: 34px;
+    height: 34px;
+  }
+  .orientation {
+    justify-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    font-size: 12px;
+  }
+  .orientation div {
+    margin: 0;
+    gap: 8px;
+  }
+  .orientation > small {
+    display: none;
+  }
+  .guide {
+    left: var(--pad);
+    right: var(--pad);
+    bottom: 28vh;
+    justify-content: center;
+  }
+  .guide kbd,
+  .guide span {
+    display: none;
+  }
+  .atlas {
+    width: 92vw;
+    margin: 9vh auto;
+    padding-bottom: 4vh;
+  }
+  .atlas div {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .info {
+    width: min(92vw, 520px);
+    max-height: 84vh;
+    overflow: auto;
+  }
+}
+
+/* 触屏设备：按钮保留足够的点击热区，并移除只在桌面有意义的悬停提示。 */
+@media (pointer: coarse) {
+  button {
+    min-height: 40px;
+  }
+  .tools button,
+  .actions button,
+  header nav button {
+    min-height: 36px;
+  }
+  .sky {
+    cursor: default;
   }
 }

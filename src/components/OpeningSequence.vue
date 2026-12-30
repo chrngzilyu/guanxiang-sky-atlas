@@ -9,8 +9,27 @@ const dial = ref<HTMLCanvasElement>()
 const film = ref<HTMLVideoElement>()
 const veil = ref<HTMLElement>()
 const pixels = Math.max(innerWidth, (innerHeight * 16) / 9) * devicePixelRatio
-const quality = new URLSearchParams(location.search).get('openingQuality')
-const ultra = quality === '4k' || (quality !== '1440' && pixels > 2560)
+const params = new URLSearchParams(location.search)
+const quality = params.get('openingQuality')
+// 根据屏幕、内存与网络状况选择开场视频清晰度，避免在低端设备上一开始就下载 75 MiB 的 4K 文件。
+const connection = (
+  navigator as Navigator & {
+    connection?: { saveData?: boolean; effectiveType?: string }
+    deviceMemory?: number
+  }
+).connection
+const saveData = connection?.saveData === true
+const slowNetwork = /(^|-)2g$/.test(connection?.effectiveType ?? '')
+const deviceMemory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
+const lowMemory = typeof deviceMemory === 'number' && deviceMemory < 4
+const ultra =
+  quality === '4k' ||
+  (quality !== '1440' &&
+    quality !== '1080' &&
+    pixels > 3200 &&
+    !saveData &&
+    !slowNetwork &&
+    !lowMemory)
 const base = import.meta.env.BASE_URL + 'opening/'
 const url = ref(base + (ultra ? 'armillary-4k.webm' : 'armillary.webm'))
 const scale = Math.min(2, Math.max(1, pixels / 1920))
@@ -40,7 +59,8 @@ function finish() {
 onMounted(() => {
   const video = film.value!
   const context = dial.value!.getContext('2d')
-  if (!context || reduced.matches) return finish()
+  // 省流量模式或减少动态效果时直接跳过开场，不再请求本地视频。
+  if (!context || reduced.matches || saveData) return finish()
   reduced.addEventListener('change', finish)
   watchdog = window.setTimeout(finish, 26000)
   context.setTransform(width / 1920, 0, 0, height / 1080, 0, 0)
@@ -107,7 +127,8 @@ onBeforeUnmount(() => {
     <div ref="veil" class="veil"></div>
     <video
       ref="film"
-      :src="url"
+      :src="saveData ? undefined : url"
+      :data-quality="ultra ? '4k' : '1080p'"
       muted
       playsinline
       preload="auto"

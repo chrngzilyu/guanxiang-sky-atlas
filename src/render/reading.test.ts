@@ -80,8 +80,12 @@ it('每一段连线均落在虚影画幅内，并与星点使用同一投影', (
           const x = uv.x / uv.z,
             y = uv.y / uv.z
           if (uv.z <= 0 || Math.min(x, y, 1 - x, 1 - y) < 0.05) throw Error(area.key)
-          expect(Math.abs((x * 200 - a) * (d - b) - ((1 - y) * 160 - b) * (c - a))).toBeLessThan(1e-6)
-          expect(new Vector3(x, y, 1).applyMatrix3(inverse).normalize().distanceTo(p)).toBeLessThan(1e-8)
+          expect(Math.abs((x * 200 - a) * (d - b) - ((1 - y) * 160 - b) * (c - a))).toBeLessThan(
+            1e-6,
+          )
+          expect(new Vector3(x, y, 1).applyMatrix3(inverse).normalize().distanceTo(p)).toBeLessThan(
+            1e-8,
+          )
         }
       }
     })
@@ -182,9 +186,9 @@ it('中西星区有成员、正文与出处，88 个天区均有深空路标', (
 it('同名星官按天区区分，逐篇检查导语、分类交叉引用和双星有效值', () => {
   const groups = [...new Set(index.groups.values())]
   const books = groups.map((g) => regionBook(g, index, records))
-  expect(books.filter((b) => b.intro.endsWith('组成了' + b.title + '。')).map((b) => b.title)).toEqual(
-    [],
-  )
+  expect(
+    books.filter((b) => b.intro.endsWith('组成了' + b.title + '。')).map((b) => b.title),
+  ).toEqual([])
   expect(new Set(books.map((b) => b.title)).size).toBe(books.length)
   expect(new Set(books.map((b) => b.intro)).size).toBe(books.length)
   for (const name of ['五诸侯', '积水', '积尸', '三公', '柱', '从官', '天田', '杵']) {

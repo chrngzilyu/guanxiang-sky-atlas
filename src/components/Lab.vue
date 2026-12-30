@@ -92,7 +92,9 @@ const shift = computed(() =>
 const separationKm = computed(() => Math.hypot(shift.value, 384400 * Math.sin(lunar.value.r)))
 // Cross-section normal to incident sunlight. Both radii and offsets use kilometres.
 const axisScale = computed(() => 42 / Math.max(42000, separationKm.value + 6500))
-const axisY = computed(() => 54 + 384400 * Math.sin(inclination.value * rad) * Math.cos(lunar.value.r) * axisScale.value)
+const axisY = computed(
+  () => 54 + 384400 * Math.sin(inclination.value * rad) * Math.cos(lunar.value.r) * axisScale.value,
+)
 const axisX = computed(() => 77 + 384400 * Math.sin(lunar.value.r) * axisScale.value)
 const drag = (p: number) => {
   space.value = true
@@ -253,9 +255,12 @@ const views: Record<string, string[]> = {
                 : ['前 899 年方案', '无遮挡对照']"
           :key="txt"
           :aria-pressed="variant === !!i"
-          @click="()=>{            variant = !!i
-            if (id === 'eclipse') space = false
-}"
+          @click="
+            () => {
+              variant = !!i
+              if (id === 'eclipse') space = false
+            }
+          "
         >
           {{ txt }}
         </button>
@@ -270,15 +275,21 @@ const views: Record<string, string[]> = {
       </div>
       <div v-if="id === 'scale'" class="options">
         <button
-          @click="()=>{            first = 0
-            second = 4
-}"
+          @click="
+            () => {
+              first = 0
+              second = 4
+            }
+          "
         >
           太阳和月球</button
         ><button
-          @click="()=>{            first = 3
-            second = 6
-}"
+          @click="
+            () => {
+              first = 3
+              second = 6
+            }
+          "
         >
           地球和木星
         </button>
@@ -316,12 +327,32 @@ const views: Record<string, string[]> = {
       </div>
       <div class="presentation" :class="{ landscape: !theatreMode }">
         <Theatre v-if="theatreMode && !plot" :state="scene" @move="drag" />
-        <svg v-if="id==='phase' && experiment && !plot && guides" class="cross-section" viewBox="0 0 154 130" role="img" aria-label="沿阳光方向看地月投影，中心距与球径同比例">
-          <circle cx="77" cy="54" r="42" fill="none" stroke="#94aaba44" stroke-dasharray="2 4"/>
-          <path d="M18 54H136M77 8V100" stroke="#94aaba55"/>
+        <svg
+          v-if="id === 'phase' && experiment && !plot && guides"
+          class="cross-section"
+          viewBox="0 0 154 130"
+          role="img"
+          aria-label="沿阳光方向看地月投影，中心距与球径同比例"
+        >
+          <circle cx="77" cy="54" r="42" fill="none" stroke="#94aaba44" stroke-dasharray="2 4" />
+          <path d="M18 54H136M77 8V100" stroke="#94aaba55" />
           <line x1="77" y1="54" :x2="axisX" :y2="axisY" stroke="#efd49f" />
-          <circle cx="77" cy="54" :r="6371*axisScale" fill="#68beec" stroke="#79d3ef" stroke-width=".5"/>
-          <circle :cx="axisX" :cy="axisY" :r="1737.5*axisScale" fill="#ffe8bc" stroke="#ffe8bc" stroke-width=".6"/>
+          <circle
+            cx="77"
+            cy="54"
+            :r="6371 * axisScale"
+            fill="#68beec"
+            stroke="#79d3ef"
+            stroke-width=".5"
+          />
+          <circle
+            :cx="axisX"
+            :cy="axisY"
+            :r="1737.5 * axisScale"
+            fill="#ffe8bc"
+            stroke="#ffe8bc"
+            stroke-width=".6"
+          />
           <text x="77" y="116" text-anchor="middle">沿阳光看 · 地月同比例</text>
         </svg>
         <div
@@ -648,23 +679,33 @@ const views: Record<string, string[]> = {
       </div>
       <div v-if="id === 'phase'" class="options">
         <template v-if="experiment">
-          <span>{{ !plot && guides ? '左上蓝点为地球，金点为月球。' : '' }}按平均地月距离计算偏移。</span>
+          <span
+            >{{
+              !plot && guides ? '左上蓝点为地球，金点为月球。' : ''
+            }}按平均地月距离计算偏移。</span
+          >
           <label
             >轨道倾角　{{ inclination.toFixed(2) }}°
             <input type="range" min="0" max="10" step=".01" v-model.number="inclination"
           /></label>
           <button
-            @click="()=>{              playing = false
-              inclination = 0
-              progress = 0
-}"
+            @click="
+              () => {
+                playing = false
+                inclination = 0
+                progress = 0
+              }
+            "
           >
             共面新月</button
           ><button
-            @click="()=>{              playing = false
-              inclination = 5.14
-              progress = 0
-}"
+            @click="
+              () => {
+                playing = false
+                inclination = 5.14
+                progress = 0
+              }
+            "
           >
             倾斜新月
           </button>
@@ -804,9 +845,12 @@ const views: Record<string, string[]> = {
         />
         <button @click="rate = rate === 1 ? 2 : rate === 2 ? 0.5 : 1">{{ rate }}×</button>
         <button
-          @click="()=>{            progress = 0
-            playing = false
-}"
+          @click="
+            () => {
+              progress = 0
+              playing = false
+            }
+          "
         >
           重来
         </button>
@@ -815,7 +859,12 @@ const views: Record<string, string[]> = {
         <button
           v-for="(t, i) in [event.start, event.peak, event.end]"
           :key="i"
-          @click="() => {playing=false; progress=i*50}"
+          @click="
+            () => {
+              playing = false
+              progress = i * 50
+            }
+          "
         >
           {{ ['初亏', '食甚', '复圆'][i] }} {{ localStamp(t).slice(11) }}
         </button>
@@ -925,16 +974,18 @@ select {
   max-height: 51vh;
 }
 .presentation .cross-section {
-  position:absolute;
-  inset:3% auto auto 0;
-  width:23%;
-  max-height:42%;
-  height:auto;
-  pointer-events:none;
-  background:#06121ec4;
-  border-radius:8px;
+  position: absolute;
+  inset: 3% auto auto 0;
+  width: 23%;
+  max-height: 42%;
+  height: auto;
+  pointer-events: none;
+  background: #06121ec4;
+  border-radius: 8px;
 }
-.cross-section text { font-size: 11px }
+.cross-section text {
+  font-size: 11px;
+}
 .presentation .inset {
   position: absolute;
   right: 0;
@@ -1018,7 +1069,7 @@ select {
     url('/media/dust.webp') center 42% / cover;
   border-radius: 4px;
 }
-.vista:before {
+.vista::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -1079,7 +1130,7 @@ select {
   white-space: nowrap;
   text-shadow: 0 1px 6px #03142b;
 }
-.spark:before {
+.spark::before {
   content: '';
   display: block;
   width: 7px;
@@ -1106,5 +1157,24 @@ select {
 }
 .presentation:has(.theatre) .inset {
   max-width: 180px;
+}
+@media (max-width: 760px) {
+  .lab {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 18px;
+    padding: 9vh 16px 4vh;
+  }
+  .lab h1 {
+    margin: 12px 0;
+    font-size: 34px;
+  }
+  .lab p {
+    margin: 12px 0 16px;
+    line-height: 1.8;
+  }
+  .lab svg {
+    max-height: 38vh;
+  }
 }
 </style>

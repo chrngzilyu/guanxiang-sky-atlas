@@ -1,10 +1,6 @@
 import { modernNames } from './constellations'
 export type TargetId =
-  | `hip:${number}`
-  | `hyg:${number}`
-  | `body:${string}`
-  | `dso:${string}`
-  | `event:${string}`
+  `hip:${number}` | `hyg:${number}` | `body:${string}` | `dso:${string}` | `event:${string}`
 export interface Site {
   name: string
   latDeg: number

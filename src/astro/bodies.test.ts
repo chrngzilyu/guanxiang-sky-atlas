@@ -28,7 +28,8 @@ describe('太阳系', () => {
       'models/saturn.glb',
       'media/clouds.jpg',
       'media/relief.png',
-    ]) expect(existsSync('public/' + path), path).toBe(true)
+    ])
+      expect(existsSync('public/' + path), path).toBe(true)
   })
   it('太阳可跳转至次日升起后', () => {
     const sun = byId.get('body:Sun')!

@@ -44,13 +44,13 @@ export function searchStars(stars: Star[], query: string, display: (s: Star) => 
       display(s),
       s.name,
       s.cn ?? '',
-      s.hd ? 'HD'+s.hd : '',
-      (s.bayer ?? '')+(s.con ?? ''),
-      (s.flam ?? '')+(s.con ?? ''),
+      s.hd ? 'HD' + s.hd : '',
+      (s.bayer ?? '') + (s.con ?? ''),
+      (s.flam ?? '') + (s.con ?? ''),
       s.id.replace(':', ''),
       String(s.hip ?? ''),
       ...(s.hip === 26451 ? ['金牛座ζ', 'ζtau', 'zetatauri'] : []),
-    ].map((s) => s.toLowerCase().replace(/\s/g,''))
+    ].map((s) => s.toLowerCase().replace(/\s/g, ''))
   return stars
     .map((s) => ({
       s,

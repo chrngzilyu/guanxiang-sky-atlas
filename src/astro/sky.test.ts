@@ -2,7 +2,17 @@ import { describe, expect, it, beforeEach } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import { readFileSync } from 'node:fs'
 import { Body } from 'astronomy-engine'
-import { rotation, rotate, eq, solarAt, horizontal, starAt, searchStars, nextNight, rad } from './sky'
+import {
+  rotation,
+  rotate,
+  eq,
+  solarAt,
+  horizontal,
+  starAt,
+  searchStars,
+  nextNight,
+  rad,
+} from './sky'
 import { type Catalog, label, tianjin, startTime, tianguan } from '../domain/types'
 import { useViewStore } from '../stores/view'
 import reference from './fixtures/reference.json'
@@ -26,7 +36,9 @@ describe('星表与星官', () => {
   it('保留暗星，不跨越缺星', () => {
     expect(catalog.stars.filter((s) => s.mag > 6.5)).toHaveLength(44)
     expect(catalog.paths.every((path) => path.ids.every((id) => map.has(id)))).toBe(true)
-    expect(catalog.paths.some((l) => l.groupId.endsWith('Tau') && l.ids.includes(tianguan))).toBe(true)
+    expect(catalog.paths.some((l) => l.groupId.endsWith('Tau') && l.ids.includes(tianguan))).toBe(
+      true,
+    )
     expect(catalog.groups['CON chinese 222'].hips).toEqual([26451])
     const army = catalog.paths.filter((l) => l.groupId === 'CON chinese 290').map((l) => l.ids)
     expect(army).toContainEqual(['hip:115438', 'hip:115404'])

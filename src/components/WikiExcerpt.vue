@@ -4,8 +4,11 @@ import { wiki, wikiUrl } from '../astro/wiki'
 const props = defineProps<{ subject: string }>()
 const entry = computed(() => wiki.value[props.subject])
 const topics = computed(() =>
-  entry.value?.sections?.map((section) => section.heading)
-    .filter((heading) => heading && heading.length <= 8).slice(0, 2).join(' · '),
+  entry.value?.sections
+    ?.map((section) => section.heading)
+    .filter((heading) => heading && heading.length <= 8)
+    .slice(0, 2)
+    .join(' · '),
 )
 </script>
 
@@ -23,12 +26,20 @@ const topics = computed(() =>
       </section>
     </details>
     <div class="wiki-credit">
-      <a :href="wikiUrl(entry)" target="_blank" rel="noopener noreferrer"
+      <a
+        :href="wikiUrl(entry)"
+        target="_blank"
+        rel="noopener noreferrer"
         :title="'中文维基百科《' + entry.title + '》贡献者 · 版本 ' + entry.revision"
-        >维基百科贡献者 ↗</a>
+        >维基百科贡献者 ↗</a
+      >
       <span>简体节选</span>
-      <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans"
-        target="_blank" rel="license noopener noreferrer">CC BY-SA 4.0</a>
+      <a
+        href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans"
+        target="_blank"
+        rel="license noopener noreferrer"
+        >CC BY-SA 4.0</a
+      >
     </div>
   </section>
   <slot v-else />
@@ -55,7 +66,9 @@ const topics = computed(() =>
   color: #afc4d9;
   font-size: 12px;
 }
-.wiki-more:not([open]) .less, .wiki-more[open] .more, .wiki-more[open] .topics {
+.wiki-more:not([open]) .less,
+.wiki-more[open] .more,
+.wiki-more[open] .topics {
   display: none;
 }
 .wiki-more[open] summary {
@@ -76,8 +89,8 @@ const topics = computed(() =>
   text-underline-offset: 3px;
   text-decoration-color: #acc7df66;
 }
-.wiki-excerpt a:hover, .wiki-more summary:hover {
+.wiki-excerpt a:hover,
+.wiki-more summary:hover {
   color: #ffdead;
 }
 </style>
-

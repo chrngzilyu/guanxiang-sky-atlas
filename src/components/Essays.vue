@@ -23,8 +23,7 @@ async function read(i: number) {
       {{ article.quote }}<cite>{{ article.origin }}</cite>
     </blockquote>
     <div class="try">
-      <small>{{ history ? '亲历此景' : '试一试' }}</small
-      >{{ article.challenge }}
+      <small>{{ history ? '亲历此景' : '试一试' }}</small>{{ article.challenge }}
     </div>
     <template v-for="([title], i) in article.pages" :key="title"
       ><button :aria-expanded="active === i" @click="read(active === i ? -1 : i)">

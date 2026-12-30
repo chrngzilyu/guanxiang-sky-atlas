@@ -64,13 +64,7 @@ export function drawDial(c: CanvasRenderingContext2D, t: number) {
     c.rotate(angle)
     const len = i % 5 === 0 ? 19 : i % 2 === 0 ? 10 : 6
     const start = -r * (0.933 + 0.028 * push)
-    line(
-      0,
-      start,
-      0,
-      start + len * zoom ** 0.68,
-      (i % 5 === 0 ? 1.65 : 0.85) * zoom ** 0.45,
-    )
+    line(0, start, 0, start + len * zoom ** 0.68, (i % 5 === 0 ? 1.65 : 0.85) * zoom ** 0.45)
     if (i % 2 === 0) {
       const outer = -r * (1.056 - 0.008 * push)
       line(0, outer, 0, outer + (i % 10 === 0 ? 8 : 3) * zoom ** 0.69, 0.8 * zoom ** 0.46)

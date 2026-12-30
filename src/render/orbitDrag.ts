@@ -41,7 +41,13 @@ export function orbitDrag(surface: HTMLElement, options: OrbitOptions) {
       const [x, y] = dragVector(e.clientX - drag.x, e.clientY - drag.y, bodyFeel.threshold)
       const z = Math.max(1, options.zoom())
       const unit = (options.radiansPerPixel * bodyFeel.gain) / Math.sqrt(z)
-      weighted.push((x - drag.ax) * unit, (y - drag.ay) * unit, e.timeStamp, 1.65 / z, reduced.matches)
+      weighted.push(
+        (x - drag.ax) * unit,
+        (y - drag.ay) * unit,
+        e.timeStamp,
+        1.65 / z,
+        reduced.matches,
+      )
       drag.ax = x
       drag.ay = y
       return
