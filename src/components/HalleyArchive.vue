@@ -48,6 +48,8 @@ const encounter = computed(() =>
           transformOrigin: 15 + f * 70 + '% ' + (60 - 60 * Math.sin(f * Math.PI)) + '%',
           transform: 'scale(' + (1.8 + Math.sin(f * Math.PI) * 0.8) + ')',
         }"
+        loading="lazy"
+        decoding="async"
       />
       <small>贝叶挂毯　·　Myrabella 摄</small>
     </div>
@@ -154,7 +156,7 @@ img {
   object-fit: cover;
   object-position: 50% 0%;
 }
-.frame:after {
+.frame::after {
   content: '';
   position: absolute;
   inset: 0;

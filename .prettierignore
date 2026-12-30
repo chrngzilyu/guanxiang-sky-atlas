@@ -1,0 +1,11 @@
+node_modules/
+dist/
+public/
+local-data/
+preview/
+playwright-report/
+test-results/
+e2e-report/
+package-lock.json
+tools/*.py
+启动观象.cmd

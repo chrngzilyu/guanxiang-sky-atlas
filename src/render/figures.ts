@@ -32,7 +32,9 @@ function serpentBridge(c: CanvasRenderingContext2D) {
   const curve = new Path2D('M135 265C123 311 160 327 210 332C303 385 349 249 418 247')
   // Remove the two fingers and the fold of cloth from the shared silhouette.
   c.save()
-  c.clip(new Path2D('M120 260L167 275L203 307L256 300L303 289L373 236L412 235L411 281L310 372L147 372Z'))
+  c.clip(
+    new Path2D('M120 260L167 275L203 307L256 300L303 289L373 236L412 235L411 281L310 372L147 372Z'),
+  )
   c.clearRect(100, 210, 350, 180)
   for (const [size, color] of [
     [46, '#151515'],
@@ -74,7 +76,12 @@ export const figures: Record<string, string> = {
 
 // Dust is painted around the real graph in its own tangent plane. A star and
 // every point on a great-circle segment belong to the luminous mask.
-export function makeFigure(area: Area, stars: Map<string, Star>, image?: HTMLImageElement, scale = 8) {
+export function makeFigure(
+  area: Area,
+  stars: Map<string, Star>,
+  image?: HTMLImageElement,
+  scale = 8,
+) {
   const { matrix, points, chains, plate } = fitFigure(area, stars)
   const canvas = document.createElement('canvas')
   canvas.width = 200 * scale

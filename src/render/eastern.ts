@@ -83,7 +83,15 @@ export function drawEastern(
       jewel(0, 1, 0.65)
     })
   }
-  function fan(x: number, y: number, s: number, r: number, n: number, spread: number, length: number) {
+  function fan(
+    x: number,
+    y: number,
+    s: number,
+    r: number,
+    n: number,
+    spread: number,
+    length: number,
+  ) {
     repeat(n, (i) =>
       at(
         x,
@@ -213,7 +221,9 @@ export function drawEastern(
             path('M11 9Q27 ' + (y - 10) + ' ' + (x - 5) + ' ' + (y - 9), 0.56)
           })
           body('M0 10C26 -26 61 -4 90 -46Q88 -14 49 -6Q54 -2 65 -7Q44 10 28 5L38 12Q25 22 0 10Z')
-          repeat(6, (i) => path('M' + (17 + i * 7) + ' ' + (6 - i * 3) + 'q2 -9 13 -10q-9 6 -8 12', 0.7))
+          repeat(6, (i) =>
+            path('M' + (17 + i * 7) + ' ' + (6 - i * 3) + 'q2 -9 13 -10q-9 6 -8 12', 0.7),
+          )
           repeat(4, (i) =>
             at(
               4,
@@ -233,7 +243,9 @@ export function drawEastern(
     body(
       'M109 101C79 92 109 69 102 59L88 58L100 49Q101 39 113 42Q122 41 128 25Q131 46 115 50C131 75 102 72 116 86L105 115Z',
     )
-    path('M88 58L104 53M106 51Q120 59 105 72Q96 85 107 94M108 44Q100 26 118 21M114 47Q124 51 135 37')
+    path(
+      'M88 58L104 53M106 51Q120 59 105 72Q96 85 107 94M108 44Q100 26 118 21M114 47Q124 51 135 37',
+    )
     oval(107, 49, 1.7, 1.4, pearl)
   }
   function turtle(snake: boolean) {
@@ -250,7 +262,8 @@ export function drawEastern(
     path('M80 72L102 69L110 84L97 97L73 88ZM84 76L100 73L105 83L96 92L78 86Z', 0.74)
     jewel(92, 82, 0.89)
     if (snake) {
-      const coil = 'M66 92C15 82 46 29 92 27S181 52 169 84C161 114 122 83 156 55C195 21 139 9 125 30'
+      const coil =
+        'M66 92C15 82 46 29 92 27S181 52 169 84C161 114 122 83 156 55C195 21 139 9 125 30'
       path(coil, 9, pearl)
       path(coil, 7, slate)
       path(coil, 0.8, mid)
@@ -274,13 +287,18 @@ export function drawEastern(
         0.68,
       ),
     )
-    body('M76 52L90 42L99 48L124 62L157 50Q153 81 128 91L105 72L99 88L75 78L59 101Q34 93 29 61L58 72Z')
+    body(
+      'M76 52L90 42L99 48L124 62L157 50Q153 81 128 91L105 72L99 88L75 78L59 101Q34 93 29 61L58 72Z',
+    )
     path(
       'M78 51L97 77L99 48M65 71L59 93L35 67M109 60L129 80L147 59M74 73L100 82L106 76M79 77Q83 94 108 93',
       1,
     )
     body('M75 22Q100 9 102 31L97 46L88 51L78 41Z', '#999')
-    body('M80 43Q58 22 79 16Q71 6 91 8Q106 7 96 16Q107 21 104 30Q89 29 85 22L81 36Q68 49 62 38Z', dark)
+    body(
+      'M80 43Q58 22 79 16Q71 6 91 8Q106 7 96 16Q107 21 104 30Q89 29 85 22L81 36Q68 49 62 38Z',
+      dark,
+    )
     path(
       'M69 18L105 22M90 34L94 35M99 34L102 34M94 42L97 41M75 24L71 45M118 70L162 39M129 83L166 45M124 76L164 42',
     )
@@ -334,7 +352,8 @@ export function drawEastern(
       path(d, 4, slate)
       path(d, 0.6, pearl)
     }
-    for (const [x, y] of stars) at(x, y, 1, () => body('M-4 4V-3L-6 -5L0 -8L6 -5L4 -3V4Z', slate, 0.6))
+    for (const [x, y] of stars)
+      at(x, y, 1, () => body('M-4 4V-3L-6 -5L0 -8L6 -5L4 -3V4Z', slate, 0.6))
   }
   function terraces() {
     if (key === '紫微垣') {
@@ -710,7 +729,9 @@ export function drawEastern(
         path('M88 62C67 41 105 36 85 15M110 59Q121 39 105 33Q98 23 117 15', 1.4)
         return
       case '瓠瓜':
-        body('M94 31C64 20 46 47 74 65C23 72 47 145 100 139C161 136 164 79 124 66C147 29 117 19 94 31Z')
+        body(
+          'M94 31C64 20 46 47 74 65C23 72 47 145 100 139C161 136 164 79 124 66C147 29 117 19 94 31Z',
+        )
         path(
           'M92 38C115 18 85 9 74 21Q67 29 76 30M71 64Q102 73 125 64M79 77Q38 113 94 132M115 32Q138 51 115 58',
         )

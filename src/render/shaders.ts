@@ -134,7 +134,11 @@ void main(){
 }`
 // The original 64K pixel coordinates are projected directly. The colour and
 // intensity bytes describe map peaks only, never selectable catalogue objects.
-export const faintVertex = projection + land + galactic + `
+export const faintVertex =
+  projection +
+  land +
+  galactic +
+  `
 uniform mat3 toWorld;
 uniform float ratio, faintCount, pollution, day;
 varying vec3 flux;

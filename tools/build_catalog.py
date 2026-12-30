@@ -62,6 +62,6 @@ assert len(samples)==10
 report = dict(data['report'], matched=len(anchors.intersection(stars)), requested=len(anchors),
               samples=samples, retainedDim=sum(s['mag']>6.5 for s in data['stars']),
               truncated=[k for k,g in groups.items() if set(g['hips'])-stars.keys()])
-(base/'planning/catalog-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
+(base/'local-data/catalog-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf8')
 (out/'stars.json').write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf8')
 print(len(data['stars']),len(data['paths']),report['matched'],report['requested'],report['truncated'])

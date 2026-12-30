@@ -6,6 +6,7 @@ import WikiExcerpt from './WikiExcerpt.vue'
 import { wiki, wikiUrl, loadWiki } from '../astro/wiki'
 import {
   computed,
+  defineAsyncComponent,
   nextTick,
   onBeforeUnmount,
   onMounted,
@@ -31,17 +32,20 @@ import { fitFigure } from '../render/fitFigure'
 import { eq, rotation } from '../astro/sky'
 import { obscured, curvature, focal, unproject, frameRays } from '../render/horizon'
 import { starAt, searchStars, nextNight, rad } from '../astro/sky'
-import GuestStar from './GuestStar.vue'
 import { byId, apparent, nextAbove, searchBodies, type SolarTarget } from '../astro/bodies'
 import { atlas, type Area } from '../astro/atlas'
 import { figures } from '../render/figures'
 import { Ambience } from '../render/ambience'
-import Archive from './Archive.vue'
-import Lab from './Lab.vue'
 import { topics, labs } from '../content/labs'
-import Chronicles from './Chronicles.vue'
-import BodyDetail from './BodyDetail.vue'
 import Glyph from './Glyph.vue'
+
+// 重型面板改为按需加载：首次打开星图时只下载首屏必要的代码，
+// 用户点击「时空」「天象志」或进入天体特写时再加载对应的 chunk。
+const GuestStar = defineAsyncComponent(() => import('./GuestStar.vue'))
+const Archive = defineAsyncComponent(() => import('./Archive.vue'))
+const Lab = defineAsyncComponent(() => import('./Lab.vue'))
+const Chronicles = defineAsyncComponent(() => import('./Chronicles.vue'))
+const BodyDetail = defineAsyncComponent(() => import('./BodyDetail.vue'))
 
 const v = useViewStore()
 const records = shallowRef<RecordsByHip>({})
@@ -134,7 +138,14 @@ function intro() {
 }
 // A page restored from the back/forward cache doesn't mount again.
 function restoreOpening(event: PageTransitionEvent) {
-  if (!event.persisted || !renderer || ui.detail || ui.dawn >= 0 || document.querySelector('dialog[open]')) return
+  if (
+    !event.persisted ||
+    !renderer ||
+    ui.detail ||
+    ui.dawn >= 0 ||
+    document.querySelector('dialog[open]')
+  )
+    return
   intro()
 }
 async function toggleSound() {
@@ -505,7 +516,12 @@ function clearStar() {
   v.clear()
 }
 let lastPointer = [innerWidth / 2, innerHeight / 2]
-let down: { id: number; x: number; y: number; ax: number; ay: number; alt: number; moved: boolean } | undefined
+let down:
+  | { id: number; x: number; y: number; ax: number; ay: number; alt: number; moved: boolean }
+  | undefined
+// 触屏双指缩放状态：记录每根手指的位置以及手势开始时的距离与视野角。
+const touchPoints = new Map<number, { x: number; y: number }>()
+let pinch: { distance: number; fov: number } | undefined
 let timer = 0,
   previousFocus: HTMLElement | null = null
 let detailReturn: ReturnType<typeof snapshot> | undefined
@@ -753,11 +769,23 @@ function release(e: KeyboardEvent) {
 function blur() {
   renderer?.motion.stop()
   down = undefined
+  touchPoints.clear()
+  pinch = undefined
   if (!fixed.value) ui.lens = false
   ui.overArt = ''
   ui.hover = ''
 }
 function press(e: PointerEvent) {
+  if (e.pointerType === 'touch') {
+    touchPoints.set(e.pointerId, { x: e.clientX, y: e.clientY })
+    if (touchPoints.size === 2) {
+      const [a, b] = [...touchPoints.values()]
+      pinch = { distance: Math.hypot(a.x - b.x, a.y - b.y) || 1, fov: v.fovDeg }
+      renderer?.motion.stop()
+      down = undefined
+      return
+    }
+  }
   if (e.button !== 0 || down) return
   renderer?.motion.stop()
   if (ui.lens && !fixed.value) {
@@ -771,6 +799,16 @@ function press(e: PointerEvent) {
 }
 function move(e: PointerEvent) {
   if (opening.value) return
+  if (touchPoints.has(e.pointerId)) {
+    touchPoints.set(e.pointerId, { x: e.clientX, y: e.clientY })
+  }
+  // 双指张合：以手势开始时两指距离为基准调整视野角，不触发星体点选。
+  if (pinch && touchPoints.size >= 2) {
+    const [a, b] = [...touchPoints.values()]
+    const distance = Math.hypot(a.x - b.x, a.y - b.y) || 1
+    v.zoom(pinch.fov * (pinch.distance / distance))
+    return
+  }
   if (down && down.id !== e.pointerId) return
   if (!fixed.value) {
     lastPointer = [e.clientX, e.clientY]
@@ -806,19 +844,35 @@ function move(e: PointerEvent) {
     return [px * angle, py * angle]
   }
   const [px, py] = dragVector(dx, dy, skyFeel.threshold)
-  const start = ray(down.x, down.y), end = ray(down.x + px, down.y + py)
-  const ax = skyFeel.gain * (start[0] - end[0]) / rad / Math.max(.32, Math.cos(down.alt * rad))
-  const ay = clamp(down.alt + skyFeel.gain * (start[1] - end[1]) / rad,
-    solid.value ? 0 : -89.9, 89.9) - down.alt
-  renderer?.motion.push(ax - down.ax, ay - down.ay, e.timeStamp,
-    Math.min(102, v.fovDeg * .73), reducedMotion.matches)
+  const start = ray(down.x, down.y),
+    end = ray(down.x + px, down.y + py)
+  const ax = (skyFeel.gain * (start[0] - end[0])) / rad / Math.max(0.32, Math.cos(down.alt * rad))
+  const ay =
+    clamp(down.alt + (skyFeel.gain * (start[1] - end[1])) / rad, solid.value ? 0 : -89.9, 89.9) -
+    down.alt
+  renderer?.motion.push(
+    ax - down.ax,
+    ay - down.ay,
+    e.timeStamp,
+    Math.min(102, v.fovDeg * 0.73),
+    reducedMotion.matches,
+  )
   down.ax = ax
   down.ay = ay
 }
 function cancelDrag(e: PointerEvent) {
+  touchPoints.delete(e.pointerId)
+  if (touchPoints.size < 2) pinch = undefined
   if (down?.id === e.pointerId) blur()
 }
 function up(e: PointerEvent) {
+  if (touchPoints.has(e.pointerId)) {
+    touchPoints.delete(e.pointerId)
+    if (pinch) {
+      if (touchPoints.size < 2) pinch = undefined
+      return
+    }
+  }
   if (down?.id !== e.pointerId) return
   if (down?.moved) renderer?.motion.release(e.timeStamp, reducedMotion.matches)
   if (down && !down.moved) {
@@ -839,6 +893,8 @@ function wheel(e: WheelEvent) {
   renderer?.motion.stop()
   ui.hover = ui.overArt = ''
   down = undefined
+  touchPoints.clear()
+  pinch = undefined
   if (ui.lens) ui.radius = clamp(ui.radius - e.deltaY * 0.3, 85, innerHeight * 0.55)
   else v.zoom(v.fovDeg * Math.exp(e.deltaY * 0.001))
 }
@@ -880,9 +936,10 @@ async function load() {
         else notice(text)
       },
     )
-    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+    const navigation = performance.getEntriesByType('navigation')[0] as
+      PerformanceNavigationTiming | undefined
     if (navigation?.type !== 'reload') intro()
-  } catch (e) {
+  } catch {
     if (!signal.aborted) failure.value = '无法加载星空，请检查本地数据和 WebGL 2 支持。'
   }
 }
@@ -1221,8 +1278,7 @@ onBeforeUnmount(() => {
                     <h3>旧星表里的它</h3>
                     <ol class="epochs">
                       <li v-for="entry in profile.history" :key="entry.no">
-                        <time>{{ entry.year }}</time
-                        ><span>{{ entry.name }}</span
+                        <time>{{ entry.year }}</time><span>{{ entry.name }}</span
                         ><small>{{ entry.no }}</small>
                       </li>
                     </ol>
@@ -1294,8 +1350,9 @@ onBeforeUnmount(() => {
               <template v-if="below && !v.sphere && ui.ground !== 'hidden'"
                 ><div class="rise">
                   <span>{{ position.altDeg < 0 ? '地平线下' : '山脊后方' }}</span>
-                  <button @click="jump">{{ body ? '找升起时刻' : '找夜间升起时刻' }}</button
-                  ><button @click="lookBelow">
+                  <button @click="jump">{{ body ? '找升起时刻' : '找夜间升起时刻' }}</button><button
+                    @click="lookBelow"
+                  >
                     {{ solid ? '查看天球位置' : '向下查看' }}
                   </button>
                 </div></template
@@ -1459,7 +1516,7 @@ onBeforeUnmount(() => {
       </div>
     </template>
     <div class="notice" v-if="message" role="status">{{ message }}</div>
-    <dialog ref="book" class="book" @cancel.prevent="closeBook">
+    <dialog ref="book" class="book" aria-label="专题阅读" @cancel.prevent="closeBook">
       <button class="exit" @click="closeBook">←　返回星空 <kbd>Esc</kbd></button>
       <section class="atlas" v-if="chapter === 'atlas'">
         <h1>星区目录</h1>
@@ -1495,7 +1552,7 @@ onBeforeUnmount(() => {
       />
       <Lab v-else-if="chapter && data" :id="chapter" :lab="isLab" :catalog="data" :key="chapter" />
     </dialog>
-    <dialog ref="environment" class="info site">
+    <dialog ref="environment" class="info site" aria-label="观测条件">
       <button class="close" @click="environment?.close()" aria-label="关闭">
         <Glyph name="cross" />
       </button>
@@ -1549,7 +1606,7 @@ onBeforeUnmount(() => {
         </select></label
       >
     </dialog>
-    <dialog ref="info" class="info">
+    <dialog ref="info" class="info" aria-label="观星指南">
       <button class="close" @click="info?.close()" aria-label="关闭"><Glyph name="cross" /></button>
       <h2>观星指南</h2>
       <p>
@@ -1573,7 +1630,7 @@ onBeforeUnmount(() => {
         >
       </p>
     </dialog>
-    <dialog ref="panel" class="history" @cancel.prevent="back">
+    <dialog ref="panel" class="history" aria-label="天关客星专题" @cancel.prevent="back">
       <button class="exit" @click="back">←　返回星空 <kbd>Esc</kbd></button>
       <GuestStar v-if="ui.dawn >= 0" v-model="ui.dawn" />
     </dialog>

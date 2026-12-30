@@ -10,7 +10,9 @@ defineProps<{ light: number }>()
         <stop offset="1" stop-color="#ffb975" stop-opacity="0" />
       </linearGradient>
       <g id="hall" fill="currentColor">
-        <path d="M-112 0Q-57 -2 -39 -29H39Q57 -2 112 0L106 5H-106Z M-44 -34Q0 -29 44 -34L45 -28H-45Z" />
+        <path
+          d="M-112 0Q-57 -2 -39 -29H39Q57 -2 112 0L106 5H-106Z M-44 -34Q0 -29 44 -34L45 -28H-45Z"
+        />
         <path d="M-81 3H81V12H-81Z M-65 10H65V64H-65Z M-81 12h4v52h-4z M77 12h4v52h-4z" />
         <path d="M-108 1l-6 -9 11 8M108 1l6 -9-11 8M-43 -32l-2 -7 8 8M43 -32l2 -7-8 8" />
       </g>
@@ -36,7 +38,11 @@ defineProps<{ light: number }>()
       />
       <path fill="url(#wash)" d="M0 60H1600V215H0Z" />
     </g>
-    <g color="#302737" :opacity="0.65 + 0.18 * light" :transform="'translate(' + -3 * light + ' 0)'">
+    <g
+      color="#302737"
+      :opacity="0.65 + 0.18 * light"
+      :transform="'translate(' + -3 * light + ' 0)'"
+    >
       <use
         v-for="i of 26"
         :key="i"

@@ -21,7 +21,7 @@ const row = new Uint8Array(w * 4)
 for (let y = 0; y < 8192; y++) {
   if (raw[i] !== 2 || raw[i + 1] !== 2) throw Error('truncated row ' + y)
   i += 4
-  for (let j = 0; j < w * 4; ) {
+  for (let j = 0; j < w * 4;) {
     let n = raw[i++]
     if (n > 128) {
       n -= 128

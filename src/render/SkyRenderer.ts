@@ -3,7 +3,7 @@ import { tickStage } from './stageClock'
 import { terrain } from '../astro/day'
 import * as T from 'three'
 import { byId, skyBodies, type SolarTarget } from '../astro/bodies'
-import { BodyScene, type Detail } from './BodyScene'
+import type { BodyScene, Detail } from './BodyScene'
 import {
   eq,
   horizontal,
@@ -99,6 +99,8 @@ export class SkyRenderer {
   private pointer?: Spot
   private updateArea = () => {}
   private detail?: BodyScene
+  private detailLoading = false
+  private detailFailed: Detail | null = null
   private matrix = identity
   private last = ''
   private day = 0
@@ -188,7 +190,11 @@ export class SkyRenderer {
     this.invalidate()
   }
   private opening: number | null = null
-  private readonly entrances = new Map([['军市', 0], ['参旗', .28], ['天苑', .55]])
+  private readonly entrances = new Map([
+    ['军市', 0],
+    ['参旗', 0.28],
+    ['天苑', 0.55],
+  ])
   setOpening(seconds: number | null) {
     this.opening = seconds
     this.invalidate()
@@ -311,32 +317,54 @@ export class SkyRenderer {
     const skyMap = { value: null as T.Texture | null }
     const band = { value: null as T.Texture | null }
     const loadSky = (name: string, slot: typeof skyMap, ready: () => void, fail: () => void) => {
-      const texture = loader.load(import.meta.env.BASE_URL + 'media/' + name, () => {
-        if (this.stopped) return
-        slot.value = texture
-        ready()
-        this.invalidate()
-      }, undefined, () => { if (!this.stopped) fail() })
+      const texture = loader.load(
+        import.meta.env.BASE_URL + 'media/' + name,
+        () => {
+          if (this.stopped) return
+          slot.value = texture
+          ready()
+          this.invalidate()
+        },
+        undefined,
+        () => {
+          if (!this.stopped) fail()
+        },
+      )
       // The sky fragment writes display values directly. Both tiers use the same transfer curve.
       texture.wrapS = T.RepeatWrapping
       texture.anisotropy = Math.min(4, this.renderer.capabilities.getMaxAnisotropy())
       this.textures.push(texture)
     }
-    loadSky('galaxy-sky.webp', skyMap, () => {
-      this.uniforms.galaxyMode.value = 2
-      if (this.renderer.capabilities.maxTextureSize >= 16384) {
-        this.loadBand = () => {
-          this.loadBand = undefined
-          loadSky('galaxy-band.webp', band, () => {
-            this.uniforms.bandMix.value = 1
-          }, () => this.report('银道细节未加载，继续使用全天星图'))
+    loadSky(
+      'galaxy-sky.webp',
+      skyMap,
+      () => {
+        this.uniforms.galaxyMode.value = 2
+        if (this.renderer.capabilities.maxTextureSize >= 16384) {
+          this.loadBand = () => {
+            this.loadBand = undefined
+            loadSky(
+              'galaxy-band.webp',
+              band,
+              () => {
+                this.uniforms.bandMix.value = 1
+              },
+              () => this.report('银道细节未加载，继续使用全天星图'),
+            )
+          }
         }
-      }
-    }, () => {
-      loadSky('dust.webp', skyMap, () => {
-        this.uniforms.galaxyMode.value = 1
-      }, () => this.report('银河背景未加载，已保留真实星点'))
-    })
+      },
+      () => {
+        loadSky(
+          'dust.webp',
+          skyMap,
+          () => {
+            this.uniforms.galaxyMode.value = 1
+          },
+          () => this.report('银河背景未加载，已保留真实星点'),
+        )
+      },
+    )
     const detail = loader.load(import.meta.env.BASE_URL + 'media/filaments.png', () => {
       if (!this.stopped) this.invalidate()
     })
@@ -420,10 +448,14 @@ export class SkyRenderer {
     else if (src && (!image?.complete || !image.naturalWidth)) return
     const { mask, plane, hit } = makeFigure(area, this.stars, image, high ? 8 : 2)
     const pigments: Record<string, number[]> = {
-      青龙: [.28,.86,.82], 白虎: [.8,.88,1], 朱雀: [1,.39,.17],
-      玄武: [.44,.68,.99], 织女: [.81,.69,1], 紫微垣: [.93,.64,.94],
+      青龙: [0.28, 0.86, 0.82],
+      白虎: [0.8, 0.88, 1],
+      朱雀: [1, 0.39, 0.17],
+      玄武: [0.44, 0.68, 0.99],
+      织女: [0.81, 0.69, 1],
+      紫微垣: [0.93, 0.64, 0.94],
     }
-    const tint = pigments[area.key] ?? (area.chinese ? [1,.68,.31] : [.4,.7,1])
+    const tint = pigments[area.key] ?? (area.chinese ? [1, 0.68, 0.31] : [0.4, 0.7, 1])
     const material = new T.ShaderMaterial({
       uniforms: {
         ...this.uniforms,
@@ -542,13 +574,20 @@ export class SkyRenderer {
     const dt = this.previous ? Math.min(0.2, (now - this.previous) / 1000) : 0
     this.previous = now
 
-    if (document.hidden || this.ui.paused || this.lost || this.ui.detail ||
-        this.ui.dawn >= 0 || this.view.tracking) this.motion.stop()
+    if (
+      document.hidden ||
+      this.ui.paused ||
+      this.lost ||
+      this.ui.detail ||
+      this.ui.dawn >= 0 ||
+      this.view.tracking
+    )
+      this.motion.stop()
     const drag = this.motion.frame(now, this.reduced.matches)
     if (drag) {
       const v = this.view
       const bottom = v.sphere || this.ui.ground !== 'solid' ? -89.9 : 0
-      v.azDeg = (v.azDeg + drag[0] % 360 + 360) % 360
+      v.azDeg = (v.azDeg + (drag[0] % 360) + 360) % 360
       v.altDeg = T.MathUtils.clamp(v.altDeg + drag[1], bottom, 89.9)
       this.dirty = true
     }
@@ -585,6 +624,24 @@ export class SkyRenderer {
     }
     this.frame = requestAnimationFrame(this.loop)
   }
+  private loadDetail(target: Detail) {
+    if (this.detailLoading || this.detailFailed === target) return
+    this.detailLoading = true
+    void import('./BodyScene')
+      .then(({ BodyScene }) => {
+        this.detailLoading = false
+        // 下载期间用户可能已经关闭特写或切换到另一个天体，此时丢弃过期结果。
+        if (this.stopped || this.ui.detail !== target) return
+        this.detail = new BodyScene(target, () => this.invalidate())
+        this.invalidate()
+      })
+      .catch(() => {
+        this.detailLoading = false
+        if (this.stopped || this.ui.detail !== target) return
+        this.detailFailed = target
+        this.report('三维特写素材未能加载，请返回星空后重试')
+      })
+  }
   private draw() {
     if (this.detail && this.detail.state !== this.ui.detail) {
       this.detail.dispose()
@@ -593,11 +650,18 @@ export class SkyRenderer {
     if (this.ui.detail) {
       this.hitFrame = ''
       this.ctx.clearRect(0, 0, this.width, this.height)
-      this.detail ??= new BodyScene(this.ui.detail, () => this.invalidate())
+      if (!this.detail) {
+        // BodyScene 和 GLTFLoader 体积较大，只在第一次打开天体特写时下载。
+        // 加载期间保持画布为空，避免把尚未初始化完成的 Three.js 场景画到屏幕上。
+        if (this.detailFailed !== this.ui.detail) this.loadDetail(this.ui.detail)
+        return
+      }
       const seconds = this.reduced.matches || this.view.science ? 0 : this.previous / 1000
       this.detail.draw(this.renderer, this.width, this.height, seconds)
       return
     }
+    // 返回星空后清除失败标记，下次仍可重新尝试载入特写模块。
+    this.detailFailed = null
     if (this.ui.paused) return
     const v = this.view,
       u = this.uniforms,
@@ -676,7 +740,8 @@ export class SkyRenderer {
       ? 1 - ui.dawn
       : (1 - 0.97 * this.day + 1.06 * u.clarity.value) * (1 - ui.pollution * 0.8)
     const intro = this.opening
-    u.layer.value = intro !== null ? 1 : v.culture === 'chinese' ? 1 : v.culture === 'modern' ? 0 : -1
+    u.layer.value =
+      intro !== null ? 1 : v.culture === 'chinese' ? 1 : v.culture === 'modern' ? 0 : -1
     this.updateArea()
     const still = this.reduced.matches || v.science || replay
     u.time.value = still ? 0 : (performance.now() / 1000) % 3600
@@ -694,11 +759,16 @@ export class SkyRenderer {
     // The native-resolution crop spans ±45° longitude and ±11.25° latitude.
     // Its bounding cone keeps it off the critical path for the winter sky.
     if (
-      !this.low && !replay && !this.coreRequest && u.bandMix.value > 0 &&
-      this.canvas.height / v.fovDeg > 43 && v.fovDeg < 40 &&
-      -.05487556 * axis.x - .87343709 * axis.y - .48383502 * axis.z >
+      !this.low &&
+      !replay &&
+      !this.coreRequest &&
+      u.bandMix.value > 0 &&
+      this.canvas.height / v.fovDeg > 43 &&
+      v.fovDeg < 40 &&
+      -0.05487556 * axis.x - 0.87343709 * axis.y - 0.48383502 * axis.z >
         Math.cos(Math.min(Math.PI, 47 * rad + extent))
-    ) void this.loadCore()
+    )
+      void this.loadCore()
     u.coreMix.value = u.coreMap.value && !this.low && !replay ? 1 : 0
     let jobs = 0
     for (const area of this.artAreas) {
@@ -707,8 +777,10 @@ export class SkyRenderer {
       const mode = Number(area.chinese)
       const focus = this.active[mode]?.art
       const delay = this.entrances.get(area.key)
-      const visible = intro !== null ? delay !== undefined :
-        art && (ui.lens || mode === u.layer.value) && (!v.selected || area.key === focus)
+      const visible =
+        intro !== null
+          ? delay !== undefined
+          : art && (ui.lens || mode === u.layer.value) && (!v.selected || area.key === focus)
       if (!visible) {
         if (saved) saved.mesh.material.uniforms.strength.value = 0
         continue
@@ -737,18 +809,21 @@ export class SkyRenderer {
       const { mesh } = item
       const target = v.selected ? 1.68 : focused ? 1.33 : focus ? 0.22 : 0.49
       const wide = !!beasts[area.key]
-      mesh.material.uniforms.density.value = wide && !focused
-        ? T.MathUtils.clamp(v.fovDeg / 125, 0.24, 0.7)
-        : focused
-          ? 0.94
-          : T.MathUtils.smoothstep(weight, 0.038, 0.132) * 0.81
+      mesh.material.uniforms.density.value =
+        wide && !focused
+          ? T.MathUtils.clamp(v.fovDeg / 125, 0.24, 0.7)
+          : focused
+            ? 0.94
+            : T.MathUtils.smoothstep(weight, 0.038, 0.132) * 0.81
       const value = mesh.material.uniforms.strength
       if (intro !== null && delay !== undefined) {
-        mesh.material.uniforms.density.value = .92
-        value.value = 1.18 * ease(intro - delay, .56, 1.22) * (1 - ease(intro, 1.96, 2.68))
+        mesh.material.uniforms.density.value = 0.92
+        value.value = 1.18 * ease(intro - delay, 0.56, 1.22) * (1 - ease(intro, 1.96, 2.68))
       } else {
-        value.value = still ? target : T.MathUtils.lerp(value.value, target, v.selected ? .17 : .25)
-        if (Math.abs(value.value - target) > .004) this.invalidate()
+        value.value = still
+          ? target
+          : T.MathUtils.lerp(value.value, target, v.selected ? 0.17 : 0.25)
+        if (Math.abs(value.value - target) > 0.004) this.invalidate()
       }
       mesh.visible = visible
     }
@@ -852,7 +927,8 @@ export class SkyRenderer {
   // rays map to the straight strokes on the figure's tangent plane.
   private traceLines() {
     this.segments = []
-    if (this.opening === null && this.view.culture === 'none' && !this.active[0] && !this.ui.lens) return
+    if (this.opening === null && this.view.culture === 'none' && !this.active[0] && !this.ui.lens)
+      return
     const ray: Direction = [0, 0, 0]
     for (const path of this.catalog.paths) {
       const group = this.index.groups.get(path.groupId)!
@@ -938,8 +1014,8 @@ export class SkyRenderer {
       const lines = this.segments.filter(({ group }) => group.chinese && group.title === name)
       if (!lines.length) continue
       const opacity = 1 - ease(seconds, 2.06, 2.82)
-      const length = ease(local, .16, .94) * lines.length
-      c.globalAlpha = .84 * opacity
+      const length = ease(local, 0.16, 0.94) * lines.length
+      c.globalAlpha = 0.84 * opacity
       c.beginPath()
       for (let i = 0; i < length; i++) {
         const { from, to } = lines[i]
@@ -948,19 +1024,19 @@ export class SkyRenderer {
         c.lineTo(from.x + (to.x - from.x) * f, from.y + (to.y - from.y) * f)
       }
       c.stroke()
-      c.globalAlpha = opacity * ease(local, 0, .23)
-      const radius = 12 + 8 * Math.sin(Math.PI * ease(local, 0, .8))
+      c.globalAlpha = opacity * ease(local, 0, 0.23)
+      const radius = 12 + 8 * Math.sin(Math.PI * ease(local, 0, 0.8))
       for (const id of lines[0].group.anchors) {
         const point = this.hits.get(id)
         if (!point) continue
-        const {x, y} = point
-        const bloom = c.createRadialGradient(x,y,0,x,y,radius)
+        const { x, y } = point
+        const bloom = c.createRadialGradient(x, y, 0, x, y, radius)
         bloom.addColorStop(0, '#fff5d7')
-        bloom.addColorStop(.14, '#ffca7388')
-        bloom.addColorStop(.4, '#ffb25128')
+        bloom.addColorStop(0.14, '#ffca7388')
+        bloom.addColorStop(0.4, '#ffb25128')
         bloom.addColorStop(1, '#ffb25100')
         c.fillStyle = bloom
-        c.fillRect(x-radius,y-radius,2*radius,2*radius)
+        c.fillRect(x - radius, y - radius, 2 * radius, 2 * radius)
       }
     }
     c.restore()

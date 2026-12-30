@@ -9,7 +9,10 @@ export class AngularMotion {
   private remaining = 0
   private limit = 0
 
-  constructor(private readonly tau: number, private readonly duration = tau * 5) {}
+  constructor(
+    private readonly tau: number,
+    private readonly duration = tau * 5,
+  ) {}
 
   stop() {
     this.vx = this.vy = this.remaining = 0
